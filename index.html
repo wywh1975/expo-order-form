@@ -44,6 +44,43 @@
 
     <form id="order-form" class="order-form" novalidate>
       <section class="group">
+        <div class="group-label">商品情報</div>
+
+        <div class="product-card">
+          <div class="product-name">Ceremony dress</div>
+          <div class="product-price">先行受注価格：<strong>¥89,100</strong><span class="price-tax">（税込）</span></div>
+          <p class="product-price-note">※一般販売予定価格：¥99,000（税込）</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="size-group-label">セレモニードレス／ブラック <span class="req">必須</span></span>
+          <div class="size-options" role="radiogroup" aria-labelledby="size-group-label">
+            <label class="size-option">
+              <input type="radio" name="size" value="サイズ 1" required>
+              <span class="size-option-box">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span>サイズ 1</span>
+              </span>
+            </label>
+            <label class="size-option">
+              <input type="radio" name="size" value="サイズ 2">
+              <span class="size-option-box">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span>サイズ 2</span>
+              </span>
+            </label>
+            <label class="size-option">
+              <input type="radio" name="size" value="サイズ 3">
+              <span class="size-option-box">
+                <span class="radio-dot" aria-hidden="true"></span>
+                <span>サイズ 3</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
         <div class="group-label">お客様情報</div>
 
         <div class="row">
@@ -107,16 +144,61 @@
       </section>
 
       <section class="group">
-        <div class="group-label">ご注文内容</div>
+        <div class="group-label">備考</div>
 
         <div class="row">
           <div class="field">
-            <label for="orderDetail">ご希望の商品・数量・納期など</label>
+            <label for="orderDetail">ご要望・ご連絡事項（任意）</label>
             <div class="pill-box pill-box-textarea">
-              <textarea id="orderDetail" name="orderDetail" rows="4" placeholder="例：商品A × 2点、来月中の納品希望 など"></textarea>
+              <textarea id="orderDetail" name="orderDetail" rows="3" placeholder="その他ご要望やご連絡事項があればご入力ください"></textarea>
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="group">
+        <div class="group-label">ご注文に関するご確認事項</div>
+
+        <div class="notice-box">
+          <p class="notice-lead">ご注文にあたり、以下の内容を必ずご確認ください。</p>
+
+          <div class="notice-block">
+            <h3>【先行受注販売について】</h3>
+            <p>受注期間：2026年12月18日（金）〜12月22日（火）23:59<br>
+            発送時期：2027年4月以降、順次発送予定</p>
+            <p>先行受注価格：¥89,100（税込）<br>
+            一般販売予定価格：¥99,000（税込）</p>
+            <p>先行受注期間中は特別価格にてご注文いただけます。</p>
+          </div>
+
+          <div class="notice-block">
+            <h3>【受注販売に関する注意事項】</h3>
+            <ul class="notice-list">
+              <li>こちらの商品は受注生産となります。2027年4月以降の発送を予定しているため、3月の卒園式・卒業式には間に合いません。また、4月の入園式・入学式を含め、特定の日までのお届けはお約束いたしかねます。ご着用予定日と発送時期を十分にご確認のうえ、ご注文ください。</li>
+              <li>ご注文確定後のお客様都合によるキャンセル、サイズ・数量の変更、および商品お届け後のお客様都合による返品・交換はお受けいたしかねます。</li>
+              <li>商品に不良がある場合、またはご注文内容と異なる商品が届いた場合は、当店にて対応させていただきます。商品到着後、速やかにご連絡ください。</li>
+              <li>生産や物流の都合上、発送時期が前後する場合がございます。また、お届け日のご指定はお受けいたしかねます。大幅な納期の遅延が生じる場合には、別途ご案内させていただきます。</li>
+              <li>ご注文後にお届け先住所やご連絡先に変更が生じた場合は、MeisMe公式LINEまでお早めにご連絡ください。</li>
+              <li>万が一、生産上の都合により商品をご用意できない場合は、お支払いいただいた代金を速やかに全額返金させていただきます。</li>
+            </ul>
+          </div>
+
+          <div class="notice-block">
+            <h3>【個人情報の取り扱いについて】</h3>
+            <p>本フォームにてご登録いただいた個人情報は、ご注文の管理、商品の発送、ご注文に関するご連絡およびアフターサービスのために利用いたします。</p>
+          </div>
+
+          <p class="notice-closing">以上の内容をあらかじめご了承のうえ、ご注文くださいますようお願いいたします。</p>
+        </div>
+
+        <label class="agree-option" for="agree">
+          <input id="agree" name="agree" type="checkbox" required>
+          <span class="agree-option-box">
+            <span class="check-box" aria-hidden="true">✓</span>
+            <span class="agree-text">全ての項目に同意する</span>
+            <span class="req">必須</span>
+          </span>
+        </label>
       </section>
 
       <div id="form-error" class="form-error" role="alert" hidden></div>

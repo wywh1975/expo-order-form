@@ -1,6 +1,8 @@
 (() => {
   const STORAGE_KEY = "expo_orders_v1";
   const GAS_URL_KEY = "expo_gas_url_v1";
+  const PRODUCT_NAME = "Ceremony dress（セレモニードレス／ブラック）";
+  const PRODUCT_PRICE = "¥89,100（税込）";
 
   // 必要に応じてデプロイ後にここへ GAS URL を固定で埋め込むこともできます
   const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwdy67uJMldgDUrxwsXGactvUzTWSbbH7h2PBLDKK-cWsOLoQnsGHEr3wlQ6sseEGqgpw/exec";
@@ -196,10 +198,17 @@
     hideFormError();
 
     const fd = new FormData(form);
+    const size = (fd.get("size") || "").toString().trim();
     const name = (fd.get("name") || "").toString().trim();
     const phone = (fd.get("phone") || "").toString().trim();
     const email = (fd.get("email") || "").toString().trim();
     const address1 = (fd.get("address1") || "").toString().trim();
+    const agreed = fd.get("agree") === "on";
+
+    if (!size) {
+      showFormError("サイズを選択してください。");
+      return;
+    }
 
     if (!name || !phone || !email || !address1) {
       showFormError("必須項目（お名前・電話番号・メールアドレス・住所）をご入力ください。");
@@ -211,16 +220,30 @@
       return;
     }
 
+    if (!agreed) {
+      showFormError("ご確認事項をお読みのうえ、「全ての項目に同意する」にチェックを入れてください。");
+      return;
+    }
+
+    const note = (fd.get("orderDetail") || "").toString().trim();
+    const productLine = `${PRODUCT_NAME} / ${size} / ${PRODUCT_PRICE}`;
+    const orderDetail = note ? `${productLine}\n備考: ${note}` : productLine;
+
     const order = {
       id: `ORD-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       createdAt: new Date().toISOString(),
+      product: PRODUCT_NAME,
+      price: PRODUCT_PRICE,
+      size,
       name,
       phone,
       email,
       zip: (fd.get("zip") || "").toString().trim(),
       address1,
       address2: (fd.get("address2") || "").toString().trim(),
-      orderDetail: (fd.get("orderDetail") || "").toString().trim(),
+      note,
+      orderDetail,
+      agreed: true,
       synced: false,
     };
 
@@ -442,6 +465,9 @@
     const headers = [
       "受付ID",
       "受付日時",
+      "商品",
+      "サイズ",
+      "価格",
       "お名前",
       "電話番号",
       "メールアドレス",
@@ -449,12 +475,16 @@
       "住所1",
       "住所2",
       "ご注文内容",
+      "同意確認",
       "同期状態",
     ];
 
     const rows = [...orders].reverse().map((o) => [
       o.id,
       o.createdAt,
+      o.product || "",
+      o.size || "",
+      o.price || "",
       o.name,
       o.phone,
       o.email,
@@ -462,6 +492,7 @@
       o.address1,
       o.address2,
       o.orderDetail,
+      o.agreed ? "同意済み" : "",
       o.synced ? "同期済み" : "未送信",
     ]);
 
