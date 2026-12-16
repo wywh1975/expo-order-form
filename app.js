@@ -24,6 +24,7 @@
   // スタッフ管理バーは ?admin=1 指定時のみ表示（お客様画面には出さない）
   if (staffTopbar && new URLSearchParams(window.location.search).get("admin") === "1") {
     staffTopbar.hidden = false;
+    staffTopbar.style.display = "";
   }
 
   const thanksOverlay = document.getElementById("thanks-overlay");
