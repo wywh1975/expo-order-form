@@ -17,6 +17,30 @@
 var OWNER_NOTIFY_EMAIL = "";
 var SENDER_NAME = "展示会 受注受付";
 
+/**
+ * 初回権限承認用（Apps Script エディタで1回だけ「実行」してください）
+ * スプレッドシートの見出し行作成＋メール送信権限の承認をまとめて行います。
+ */
+function authorizeOnce() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "受付ID",
+      "受付日時",
+      "お名前",
+      "電話番号",
+      "メールアドレス",
+      "郵便番号",
+      "住所1",
+      "住所2",
+      "ご注文内容",
+      "確認メール"
+    ]);
+  }
+  var quota = MailApp.getRemainingDailyQuota();
+  Logger.log("権限承認OK / 本日のメール送信残り枠: " + quota);
+}
+
 function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();

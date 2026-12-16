@@ -3,7 +3,7 @@
   const GAS_URL_KEY = "expo_gas_url_v1";
 
   // 必要に応じてデプロイ後にここへ GAS URL を固定で埋め込むこともできます
-  const DEFAULT_GAS_URL = "";
+  const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyKagZLrJBgixzk_Q7bXTshLOYx1m_ynUb5IsAsks2zg0vnll4fxb-acmtW22ikpgh-Ug/exec";
 
   const form = document.getElementById("order-form");
   const zipInput = document.getElementById("zip");
