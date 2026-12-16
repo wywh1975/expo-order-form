@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>展示会 受注受付</title>
+
+  <!-- PWA / iPad ホーム画面追加用 -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="受注受付">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">EXPO ORDER</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="network-status" class="status-chip online">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-label">オンライン</span>
+      </span>
+      <button type="button" id="open-admin-btn" class="pill-btn pill-btn-subtle">
+        管理
+        <span id="order-count-badge" class="count-pill">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="hero">
+      <h1>受注受付フォーム</h1>
+      <p>お届け先とご注文内容をご入力ください</p>
+    </div>
+
+    <form id="order-form" class="order-form" novalidate>
+      <section class="group">
+        <div class="group-label">お客様情報</div>
+
+        <div class="row">
+          <div class="field">
+            <label for="name">お名前 <span class="req">必須</span></label>
+            <div class="pill-box">
+              <input id="name" name="name" type="text" required autocomplete="name" placeholder="山田 太郎">
+            </div>
+          </div>
+        </div>
+
+        <div class="row two-col">
+          <div class="field">
+            <label for="phone">電話番号 <span class="req">必須</span></label>
+            <div class="pill-box">
+              <input id="phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="090-1234-5678">
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">メールアドレス <span class="req">必須</span></label>
+            <div class="pill-box">
+              <input id="email" name="email" type="email" inputmode="email" required autocomplete="email" placeholder="example@example.com">
+            </div>
+            <p class="field-hint">ご入力いただいたアドレスへ受付確認メールをお送りします</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-label">お届け先</div>
+
+        <div class="row">
+          <div class="field zip-field">
+            <label for="zip">郵便番号（7桁で住所を自動入力）</label>
+            <div class="pill-box pill-box-action">
+              <span class="box-prefix" aria-hidden="true">〒</span>
+              <input id="zip" name="zip" type="text" inputmode="numeric" maxlength="8" autocomplete="postal-code" placeholder="150-0001">
+              <button type="button" id="zip-search-btn" class="inline-action-btn">住所検索</button>
+            </div>
+            <p id="zip-message" class="field-hint" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="address1">都道府県・市区町村・町域 <span class="req">必須</span></label>
+            <div class="pill-box">
+              <input id="address1" name="address1" type="text" required autocomplete="street-address" placeholder="東京都渋谷区神宮前">
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="address2">番地・建物名・部屋番号</label>
+            <div class="pill-box">
+              <input id="address2" name="address2" type="text" placeholder="1-2-3 〇〇ビル 4F">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="group">
+        <div class="group-label">ご注文内容</div>
+
+        <div class="row">
+          <div class="field">
+            <label for="orderDetail">ご希望の商品・数量・納期など</label>
+            <div class="pill-box pill-box-textarea">
+              <textarea id="orderDetail" name="orderDetail" rows="4" placeholder="例：商品A × 2点、来月中の納品希望 など"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+
+      <div class="submit-bar">
+        <button type="button" id="clear-form-btn" class="pill-btn pill-btn-ghost">クリア</button>
+        <button type="submit" id="submit-btn" class="pill-btn pill-btn-primary">受付を完了する</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- 受付完了モーダル -->
+  <div id="thanks-overlay" class="overlay" hidden>
+    <div class="modal modal-thanks">
+      <div class="thanks-check" aria-hidden="true">✓</div>
+      <h2>受付が完了しました</h2>
+      <p id="thanks-message" class="thanks-lead">ご入力ありがとうございます。</p>
+      <p id="thanks-sync-note" class="thanks-note"></p>
+      <button type="button" id="next-order-btn" class="pill-btn pill-btn-primary">次の受付へ進む</button>
+    </div>
+  </div>
+
+  <!-- スタッフ管理モーダル -->
+  <div id="admin-overlay" class="overlay" hidden>
+    <div class="modal modal-admin">
+      <div class="modal-header">
+        <div>
+          <h2>スタッフ管理</h2>
+          <p id="summary-text" class="modal-sub">合計 0 件（未送信 0 件）</p>
+        </div>
+        <button type="button" id="close-admin-btn" class="pill-btn pill-btn-subtle">閉じる</button>
+      </div>
+
+      <div class="modal-body">
+        <section class="admin-section">
+          <h3>Google スプレッドシート＆確認メール連携（GAS）</h3>
+          <p class="admin-desc">Apps Script をウェブアプリとしてデプロイした URL を設定すると、受付時にスプレッドシートへ保存し、お客様へ確認メールを自動送信します。オフライン時は端末内に保存されます。</p>
+          <div class="pill-box pill-box-action">
+            <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+            <button type="button" id="save-gas-url-btn" class="inline-action-btn">保存</button>
+          </div>
+          <p id="gas-url-status" class="field-hint"></p>
+        </section>
+
+        <section class="admin-section">
+          <div class="admin-toolbar">
+            <h3>受付データ一覧</h3>
+            <div class="toolbar-actions">
+              <button type="button" id="sync-pending-btn" class="pill-btn pill-btn-primary pill-btn-sm">未送信を同期</button>
+              <button type="button" id="export-csv-btn" class="pill-btn pill-btn-subtle pill-btn-sm">CSV 出力</button>
+              <button type="button" id="delete-all-btn" class="pill-btn pill-btn-danger pill-btn-sm">全削除</button>
+            </div>
+          </div>
+
+          <p id="sync-result" class="field-hint" aria-live="polite"></p>
+
+          <div class="table-wrap">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>受付日時</th>
+                  <th>お名前</th>
+                  <th>連絡先</th>
+                  <th>お届け先 / 内容</th>
+                  <th>状態</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <tr>
+                  <td colspan="6" class="empty-cell">まだ受付データがありません</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
