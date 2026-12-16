@@ -115,7 +115,7 @@ body {
 
 .hero {
   text-align: center;
-  margin: 8px 0 42px;
+  margin: 4px 0 28px;
 }
 
 .hero-logo {
@@ -123,7 +123,7 @@ body {
   height: 112px;
   width: auto;
   max-width: min(340px, 78vw);
-  margin: 0 auto 14px;
+  margin: 0 auto;
   object-fit: contain;
 }
 
@@ -875,12 +875,11 @@ body {
   }
 
   .hero {
-    margin: 4px 0 30px;
+    margin: 0 0 22px;
   }
 
   .hero-logo {
     height: 88px;
-    margin-bottom: 12px;
   }
 
   .row.two-col {
