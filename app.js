@@ -209,6 +209,7 @@
     const phone = (fd.get("phone") || "").toString().trim();
     const email = (fd.get("email") || "").toString().trim();
     const address1 = (fd.get("address1") || "").toString().trim();
+    const address2 = (fd.get("address2") || "").toString().trim();
     const agreed = fd.get("agree") === "on";
 
     if (!size) {
@@ -216,8 +217,8 @@
       return;
     }
 
-    if (!name || !phone || !email || !address1) {
-      showFormError("必須項目（お名前・電話番号・メールアドレス・住所）をご入力ください。");
+    if (!name || !phone || !email || !address1 || !address2) {
+      showFormError("必須項目（お名前・電話番号・メールアドレス・住所・番地）をご入力ください。");
       return;
     }
 
@@ -246,7 +247,7 @@
       email,
       zip: (fd.get("zip") || "").toString().trim(),
       address1,
-      address2: (fd.get("address2") || "").toString().trim(),
+      address2,
       note,
       orderDetail,
       agreed: true,
