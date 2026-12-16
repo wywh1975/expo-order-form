@@ -17,8 +17,14 @@
   const submitBtn = document.getElementById("submit-btn");
   const clearFormBtn = document.getElementById("clear-form-btn");
 
+  const staffTopbar = document.getElementById("staff-topbar");
   const networkStatus = document.getElementById("network-status");
   const orderCountBadge = document.getElementById("order-count-badge");
+
+  // スタッフ管理バーは ?admin=1 指定時のみ表示（お客様画面には出さない）
+  if (staffTopbar && new URLSearchParams(window.location.search).get("admin") === "1") {
+    staffTopbar.hidden = false;
+  }
 
   const thanksOverlay = document.getElementById("thanks-overlay");
   const thanksMessage = document.getElementById("thanks-message");
