@@ -30,7 +30,6 @@
   const thanksOverlay = document.getElementById("thanks-overlay");
   const thanksMessage = document.getElementById("thanks-message");
   const thanksSyncNote = document.getElementById("thanks-sync-note");
-  const nextOrderBtn = document.getElementById("next-order-btn");
 
   const adminOverlay = document.getElementById("admin-overlay");
   const openAdminBtn = document.getElementById("open-admin-btn");
@@ -288,12 +287,7 @@
     thanksMessage.textContent = `${order.name} 様のご入力を受け付けました。`;
     thanksSyncNote.textContent = syncNote;
     thanksOverlay.hidden = false;
-  });
-
-  nextOrderBtn.addEventListener("click", () => {
-    thanksOverlay.hidden = true;
     resetForm();
-    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   // ===== 管理画面 =====

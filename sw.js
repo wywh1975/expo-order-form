@@ -1,9 +1,9 @@
-const CACHE_NAME = "expo-order-form-v10";
+const CACHE_NAME = "expo-order-form-v11";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=10",
-  "./app.js?v=8",
+  "./styles.css?v=11",
+  "./app.js?v=11",
   "./manifest.json",
   "./icon.svg",
   "./logo.png"
