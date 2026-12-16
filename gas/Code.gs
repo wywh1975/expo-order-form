@@ -17,12 +17,7 @@
 var OWNER_NOTIFY_EMAIL = "";
 var SENDER_NAME = "MeisMe 受注受付";
 
-/**
- * 初回権限承認用（Apps Script エディタで1回だけ「実行」してください）
- * スプレッドシートの見出し行作成＋メール送信権限の承認をまとめて行います。
- */
-function authorizeOnce() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+function ensureHeaders(sheet) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow([
       "受付ID",
@@ -34,9 +29,21 @@ function authorizeOnce() {
       "住所1",
       "住所2",
       "ご注文内容",
-      "確認メール"
+      "確認メール",
+      "サイズ"
     ]);
+  } else if (!sheet.getRange(1, 11).getValue()) {
+    sheet.getRange(1, 11).setValue("サイズ");
   }
+}
+
+/**
+ * 初回権限承認用（Apps Script エディタで1回だけ「実行」してください）
+ * スプレッドシートの見出し行作成＋メール送信権限の承認をまとめて行います。
+ */
+function authorizeOnce() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  ensureHeaders(sheet);
   var quota = MailApp.getRemainingDailyQuota();
   Logger.log("権限承認OK / 本日のメール送信残り枠: " + quota);
 }
@@ -45,21 +52,8 @@ function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
 
-    // 初回のみ見出し行を追加
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow([
-        "受付ID",
-        "受付日時",
-        "お名前",
-        "電話番号",
-        "メールアドレス",
-        "郵便番号",
-        "住所1",
-        "住所2",
-        "ご注文内容",
-        "確認メール"
-      ]);
-    }
+    // 初回は見出し行を追加、既存シートにはK列「サイズ」見出しを自動補完
+    ensureHeaders(sheet);
 
     var data = JSON.parse(e.postData.contents);
     var fullAddress = [
@@ -68,13 +62,19 @@ function doPost(e) {
       data.address2 || ""
     ].filter(Boolean).join(" ");
 
+    var sizeText = data.size || "";
+    var baseProduct = [data.product || "", data.price || ""].filter(Boolean).join(" / ");
+    var orderSummary = baseProduct
+      ? (data.note ? baseProduct + "\n備考: " + data.note : baseProduct)
+      : (data.orderDetail || "");
+
     var mailSent = false;
     var mailStatus = "未送信";
 
     if (data.email) {
       try {
         var subject = "【受付完了】ご注文を承りました（" + (data.id || "") + "）";
-        var body = [
+        var bodyLines = [
           (data.name || "") + " 様",
           "",
           "このたびはご来場・ご注文いただき誠にありがとうございます。",
@@ -86,7 +86,12 @@ function doPost(e) {
           "電話番号: " + (data.phone || ""),
           "お届け先: " + fullAddress,
           "ご注文内容:",
-          data.orderDetail || "（記載なし）",
+          orderSummary || "（記載なし）"
+        ];
+        if (sizeText) {
+          bodyLines.push("サイズ: " + sizeText);
+        }
+        var body = bodyLines.concat([
           "────────────────────",
           "",
           "■ ご注文に関するご確認事項（ご同意済み）",
@@ -116,7 +121,7 @@ function doPost(e) {
           "────────────────────",
           "",
           "内容に誤りがございましたら、本メールへご返信ください。"
-        ].join("\n");
+        ]).join("\n");
 
         MailApp.sendEmail({
           to: data.email,
@@ -149,8 +154,9 @@ function doPost(e) {
       data.zip || "",
       data.address1 || "",
       data.address2 || "",
-      data.orderDetail || "",
-      mailStatus
+      orderSummary,
+      mailStatus,
+      sizeText
     ]);
 
     return ContentService
