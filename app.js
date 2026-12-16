@@ -282,7 +282,7 @@
     }
 
     submitBtn.disabled = false;
-    submitBtn.textContent = "受付を完了する";
+    submitBtn.textContent = "注文する";
 
     thanksMessage.textContent = `${order.name} 様のご入力を受け付けました。`;
     thanksSyncNote.textContent = syncNote;
