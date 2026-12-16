@@ -1,4 +1,4 @@
-const CACHE_NAME = "expo-order-form-v4";
+const CACHE_NAME = "expo-order-form-v5";
 const ASSETS = [
   "./",
   "./index.html",
