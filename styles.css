@@ -120,10 +120,10 @@ body {
 
 .hero-logo {
   display: block;
-  height: 64px;
+  height: 112px;
   width: auto;
-  max-width: min(240px, 65vw);
-  margin: 0 auto 18px;
+  max-width: min(340px, 78vw);
+  margin: 0 auto 14px;
   object-fit: contain;
 }
 
@@ -876,6 +876,11 @@ body {
 
   .hero {
     margin: 4px 0 30px;
+  }
+
+  .hero-logo {
+    height: 88px;
+    margin-bottom: 12px;
   }
 
   .row.two-col {
